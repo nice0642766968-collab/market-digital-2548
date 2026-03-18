@@ -3,56 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Market - ตลาดซื้อขายมือสอง</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>UniMarket | แหล่งซื้อขายของมือสองเพื่อนักศึกษา</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body class="bg-gray-50">
+<body>
 
-    <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
-            <h1 class="text-2xl font-bold text-blue-600">UniMarket</h1>
-            <div id="auth-buttons">
-                <button onclick="openModal('login-modal')" class="px-4 py-2 text-blue-600">เข้าสู่ระบบ</button>
-                <button onclick="openModal('register-modal')" class="bg-blue-600 text-white px-4 py-2 rounded-lg">สมัครสมาชิก</button>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">UNI<span>MARKET</span></div>
+            <div class="search-bar">
+                <input type="text" placeholder="ค้นหาสินค้า เอกสาร หรืออุปกรณ์เรียน...">
+            </div>
+            <div class="nav-auth">
+                <button id="post-btn" class="secondary-btn"><i class="fa-solid fa-plus"></i> ลงประกาศ</button>
+                <button id="login-nav-btn" class="primary-btn">เข้าสู่ระบบ</button>
+                <div id="user-profile" class="hidden">
+                    <span id="user-name"></span>
+                    <button id="logout-btn">ออกจากระบบ</button>
+                </div>
             </div>
         </div>
     </nav>
 
-    <div class="container mx-auto mt-6 p-4">
-        <h3 class="font-semibold mb-3">เลือกตามคณะ/หมวดหมู่</h3>
-        <div class="flex gap-2 overflow-x-auto pb-2" id="categories">
-            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">ทั้งหมด</button>
-            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">วิศวกรรมศาสตร์</button>
-            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">บริหารธุรกิจ</button>
-            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">ศิลปกรรม</button>
+    <header class="category-section">
+        <h3>เลือกชมตามคณะ / สาขาวิชา</h3>
+        <div class="category-grid">
+            <button class="cat-item active" data-category="all">ทั้งหมด</button>
+            <button class="cat-item" data-category="engineering">วิศวกรรมศาสตร์</button>
+            <button class="cat-item" data-category="arts">ศิลปศาสตร์</button>
+            <button class="cat-item" data-category="science">วิทยาศาสตร์</button>
+            <button class="cat-item" data-category="business">บริหารธุรกิจ</button>
+            <button class="cat-item" data-category="med">แพทยศาสตร์</button>
         </div>
-    </div>
+    </header>
 
-    <main class="container mx-auto p-4">
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-xl font-bold">สินค้ามาใหม่</h2>
-            <button onclick="openModal('post-modal')" class="bg-green-500 text-white px-6 py-2 rounded-full font-medium">+ ลงขายสินค้า</button>
-        </div>
-
-        <div id="product-list" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <main>
+        <section id="product-display">
+            <div class="section-header">
+                <h2 id="current-category-title">สินค้าแนะนำล่าสุด</h2>
+                <div class="filter-tools">
+                    <select id="price-filter">
+                        <option value="latest">ใหม่ล่าสุด</option>
+                        <option value="low-high">ราคา: น้อยไปมาก</option>
+                        <option value="high-low">ราคา: มากไปน้อย</option>
+                    </select>
+                </div>
             </div>
+            <div id="product-grid" class="product-grid">
+                </div>
+        </section>
     </main>
 
-    <div id="post-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
-        <div class="bg-white p-6 rounded-xl w-full max-w-md">
-            <h2 class="text-xl font-bold mb-4">ลงประกาศสินค้า</h2>
-            <input type="text" id="p-title" placeholder="ชื่อสินค้า" class="w-full border p-2 mb-3 rounded">
-            <textarea id="p-desc" placeholder="รายละเอียด" class="w-full border p-2 mb-3 rounded"></textarea>
-            <input type="number" id="p-price" placeholder="ราคา" class="w-full border p-2 mb-3 rounded">
-            <input type="file" id="p-image" class="mb-4">
-            <div class="flex justify-end gap-2">
-                <button onclick="closeModal('post-modal')" class="text-gray-500">ยกเลิก</button>
-                <button id="btn-upload" class="bg-blue-600 text-white px-4 py-2 rounded">โพสต์เลย</button>
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button id="tab-login" class="active">เข้าสู่ระบบ</button>
+                    <button id="tab-signup">สมัครสมาชิก</button>
+                </div>
+                
+                <form id="auth-form">
+                    <h2 id="form-title">ยินดีต้อนรับกลับมา</h2>
+                    <div class="input-group">
+                        <label>อีเมลนักศึกษา</label>
+                        <input type="email" id="email" placeholder="example@university.ac.th" required>
+                    </div>
+                    <div class="input-group">
+                        <label>รหัสผ่าน</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" id="submit-auth" class="main-btn">ตกลง</button>
+                </form>
             </div>
         </div>
     </div>
 
-    <script type="module" src="app.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>
