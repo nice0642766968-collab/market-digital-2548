@@ -1,0 +1,21 @@
+/* เพิ่มความนุ่มนวลในการเลื่อน */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ซ่อน Scrollbar ของหมวดหมู่ */
+#categories::-webkit-scrollbar {
+    display: none;
+}
+#categories {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* สไตล์ปุ่มให้ดู Modern */
+button {
+    transition: all 0.2s;
+}
+button:active {
+    transform: scale(0.95);
+}
