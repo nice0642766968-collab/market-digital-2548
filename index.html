@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Market - ตลาดซื้อขายมือสอง</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+
+    <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">UniMarket</h1>
+            <div id="auth-buttons">
+                <button onclick="openModal('login-modal')" class="px-4 py-2 text-blue-600">เข้าสู่ระบบ</button>
+                <button onclick="openModal('register-modal')" class="bg-blue-600 text-white px-4 py-2 rounded-lg">สมัครสมาชิก</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto mt-6 p-4">
+        <h3 class="font-semibold mb-3">เลือกตามคณะ/หมวดหมู่</h3>
+        <div class="flex gap-2 overflow-x-auto pb-2" id="categories">
+            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">ทั้งหมด</button>
+            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">วิศวกรรมศาสตร์</button>
+            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">บริหารธุรกิจ</button>
+            <button class="bg-white border px-4 py-1 rounded-full hover:bg-blue-50">ศิลปกรรม</button>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-4">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold">สินค้ามาใหม่</h2>
+            <button onclick="openModal('post-modal')" class="bg-green-500 text-white px-6 py-2 rounded-full font-medium">+ ลงขายสินค้า</button>
+        </div>
+
+        <div id="product-list" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            </div>
+    </main>
+
+    <div id="post-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+        <div class="bg-white p-6 rounded-xl w-full max-w-md">
+            <h2 class="text-xl font-bold mb-4">ลงประกาศสินค้า</h2>
+            <input type="text" id="p-title" placeholder="ชื่อสินค้า" class="w-full border p-2 mb-3 rounded">
+            <textarea id="p-desc" placeholder="รายละเอียด" class="w-full border p-2 mb-3 rounded"></textarea>
+            <input type="number" id="p-price" placeholder="ราคา" class="w-full border p-2 mb-3 rounded">
+            <input type="file" id="p-image" class="mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModal('post-modal')" class="text-gray-500">ยกเลิก</button>
+                <button id="btn-upload" class="bg-blue-600 text-white px-4 py-2 rounded">โพสต์เลย</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
